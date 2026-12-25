@@ -21,6 +21,8 @@ STAGE2 = $(BUILD)/stage2.bin
 ENTRY_OBJ    = $(BUILD)/entry.o
 KERNEL_OBJ   = $(BUILD)/kernel.o
 TERMINAL_OBJ = $(BUILD)/terminal.o
+KEYBOARD_OBJ = $(BUILD)/keyboard.o
+SHELL_OBJ = $(BUILD)/shell.o
 
 KERNEL_ELF = $(BUILD)/kernel.elf
 KERNEL_BIN = $(BUILD)/kernel.bin
@@ -94,21 +96,27 @@ $(STAGE2): $(BOOT)/stage2.asm | $(BUILD)
 $(ENTRY_OBJ): $(KERNEL)/entry.asm | $(BUILD)
 	$(NASM) -f elf32 $< -o $@
 
-$(KERNEL_OBJ): $(KERNEL)/kernel.c $(KERNEL)/drivers/terminal.h | $(BUILD)
+$(KERNEL_OBJ): $(KERNEL)/kernel.c $(KERNEL)/shell.h $(KERNEL)/drivers/terminal.h | $(BUILD)
 	$(GCC) $(CFLAGS) -c $< -o $@
 
 $(TERMINAL_OBJ): $(KERNEL)/drivers/terminal.c $(KERNEL)/drivers/terminal.h | $(BUILD)
+	$(GCC) $(CFLAGS) -c $< -o $@
+$(KEYBOARD_OBJ): $(KERNEL)/drivers/keyboard.c $(KERNEL)/drivers/keyboard.h | $(BUILD)
+	$(GCC) $(CFLAGS) -c $< -o $@
+$(SHELL_OBJ): $(KERNEL)/shell.c $(KERNEL)/shell.h $(KERNEL)/drivers/terminal.h $(KERNEL)/drivers/keyboard.h | $(BUILD)
 	$(GCC) $(CFLAGS) -c $< -o $@
 
 # ==========================================
 # Kernel linking
 # ==========================================
 
-$(KERNEL_ELF): $(ENTRY_OBJ) $(KERNEL_OBJ) $(TERMINAL_OBJ) linker.ld
+$(KERNEL_ELF): $(ENTRY_OBJ) $(KERNEL_OBJ) $(TERMINAL_OBJ) $(KEYBOARD_OBJ) $(SHELL_OBJ) linker.ld
 	$(LD) $(LDFLAGS) -o $@ \
 		$(ENTRY_OBJ) \
 		$(KERNEL_OBJ) \
-		$(TERMINAL_OBJ)
+		$(TERMINAL_OBJ) \
+		$(KEYBOARD_OBJ) \
+		$(SHELL_OBJ)
 
 $(KERNEL_BIN): $(KERNEL_ELF)
 	$(OBJCOPY) -O binary $< $@
