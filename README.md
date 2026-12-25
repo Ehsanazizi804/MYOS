@@ -4,6 +4,7 @@
 
 **یک سیستم‌عامل ساده مبتنی بر معماری x86 که از صفر ساخته شده است.**
 ![MYOS 0.2 Screenshot](docs/screenshots/myos-0.2.png)
+
 ![Version](https://img.shields.io/badge/Version-0.2-blue)
 ![Architecture](https://img.shields.io/badge/Architecture-x86%2032--bit-orange)
 ![Boot](https://img.shields.io/badge/Boot-Legacy%20BIOS-green)
