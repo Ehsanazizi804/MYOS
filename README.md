@@ -1,6 +1,6 @@
 
 # MYOS
-**Proudly created in Iran, by an Iranian developer.**
+Proudly created in Iran, by an Iranian developer.
 **A Simple x86 Operating System Built from Scratch**
 
 **یک سیستم‌عامل ساده مبتنی بر معماری x86 که از صفر ساخته شده است.**
